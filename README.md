@@ -36,6 +36,17 @@ npm.cmd run build
    - `trande-port.jpg`, `trande-ferry.jpg`, `trande-mo-o.jpg`, `trande-nghinh-ong.jpg`, `trande-craft.jpg` — Ảnh cảnh quan & văn hóa Trần Đề
    - `souvenir-postcards.jpg` — Ảnh bưu ảnh & quà lưu niệm thực tế
 
-## Đưa website lên mạng để tạo link mã QR thật
-- **Vercel (khuyên dùng, miễn phí):** Đăng nhập [vercel.com](https://vercel.com), kết nối repo GitHub chứa dự án này (hoặc dùng Vercel CLI), giữ mặc định framework `Vite` → Build command `npm run build` → Output `dist`.
-- Sau khi có link (ví dụ `https://vibien-trande.vercel.app`), kéo xuống mục **Bưu ảnh & QR** trên trang web, dán link vào ô **Đường dẫn đích của mã QR** rồi bấm **Tải QR (PNG)** để in lên thẻ/hộp quà!
+## Đưa website lên mạng (GitHub Pages)
+Website đã được triển khai trên **GitHub Pages** tại địa chỉ:
+- **Link website:** [https://gk8109.github.io/Vi-bien/](https://gk8109.github.io/Vi-bien/)
+- **Link gắn mã QR:** `https://gk8109.github.io/Vi-bien/?source=qr` (trạm tạo mã QR ở mục **Bưu ảnh & QR** trên trang live tự động điền sẵn link này để bấm **Tải QR (PNG)**).
+
+Mỗi khi cập nhật nội dung, ảnh hoặc thông tin liên hệ, nhóm chạy các lệnh sau tại `d:\Vị Biển` để đẩy mã nguồn và phát hành lại bản web:
+```powershell
+git add -A
+git commit -m "Update Vi Bien content"
+git push origin main
+npm.cmd run deploy
+```
+
+*(Tùy chọn khác: có thể kết nối repo `GK8109/Vi-bien` lên [vercel.com](https://vercel.com) với framework `Vite`, build `npm run build`, output `dist`.)*

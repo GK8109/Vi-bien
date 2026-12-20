@@ -49,7 +49,7 @@ export const siteConfig = {
   },
 
   // Đường dẫn mặc định dùng khi xuất mã QR in lên hộp quà (có thể sửa trực tiếp trên giao diện)
-  defaultPublicUrl: 'https://vibien-trande.vercel.app',
+  defaultPublicUrl: 'https://gk8109.github.io/Vi-bien/',
 
   // Bộ khóa lưu trữ cục bộ (localStorage) trên trình duyệt
   storageKeys: {
