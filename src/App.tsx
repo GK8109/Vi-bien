@@ -10,6 +10,7 @@ import { PostcardsAndQRSection } from './components/PostcardsAndQRSection';
 import { ProjectImpactSection } from './components/ProjectImpactSection';
 import { SurveyAndContactSection, type SurveyEntry } from './components/SurveyAndContactSection';
 import { Footer } from './components/Footer';
+import { MobileBottomNav } from './components/MobileBottomNav';
 import { PRESET_COMBOS, type TierId } from './data/products';
 import { siteConfig } from './data/siteConfig';
 
@@ -63,6 +64,26 @@ function AppContent() {
   const [qrBannerOpen, setQrBannerOpen] = useState(false);
   const [analytics, setAnalytics] = useState<AnalyticsData>({ visits: 1, qrScans: 0 });
   const [surveys, setSurveys] = useState<SurveyEntry[]>(() => loadSurveys());
+  const [activeSection, setActiveSection] = useState<string>('top');
+
+  // Track active section for the mobile bottom navigation bar
+  useEffect(() => {
+    const sectionIds = ['hop-qua', 'tuy-chinh', 'kham-pha', 'buu-anh-qr', 'du-an', 'khao-sat'];
+    const updateActive = () => {
+      let current = 'top';
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= 140) {
+          current = id;
+        }
+      }
+      setActiveSection(current);
+    };
+    window.addEventListener('scroll', updateActive, { passive: true });
+    updateActive();
+    return () => window.removeEventListener('scroll', updateActive);
+  }, []);
 
   // Initialize visit & QR scan counters on mount
   useEffect(() => {
@@ -177,6 +198,7 @@ function AppContent() {
         />
       </main>
       <Footer />
+      <MobileBottomNav activeSection={activeSection} />
     </div>
   );
 }
